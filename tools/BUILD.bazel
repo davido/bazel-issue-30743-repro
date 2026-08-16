@@ -1,0 +1,18 @@
+# A default_java_toolchain that runs javac + Error Prone (and JavaBuilder) on a
+# chosen JDK, independently of the target runtime. This is what lets us pin the
+# *analyzer* JDK -- the only variable that decides whether google/error-prone#5426
+# fires. Two toolchains: analyzer on JDK 21 vs JDK 25.
+load("@bazel_tools//tools/jdk:default_java_toolchain.bzl", "default_java_toolchain")
+
+[default_java_toolchain(
+    name = "ep_toolchain_jdk" + V,
+    source_version = "21",
+    target_version = "21",
+    java_runtime = "@rules_java//toolchains:remotejdk_" + V,
+    # JDK 25 needs this JVM flag for the tools; JDK 21 rejects it.
+    javabuilder_jvm_opts = (["--sun-misc-unsafe-memory-access=allow"] if int(V) >= 24 else []),
+    visibility = ["//visibility:public"],
+) for V in [
+    "21",
+    "25",
+]]

@@ -1,0 +1,12 @@
+load("@rules_java//java:defs.bzl", "java_import", "java_library")
+
+java_import(
+    name = "guava",
+    jars = ["guava.jar"],
+)
+
+java_library(
+    name = "repro",
+    srcs = ["Repro.java"],
+    deps = [":guava"],
+)

@@ -1,0 +1,7 @@
+# Minimal reproducer for google/error-prone#5426 under Bazel + rules_java 9.8.0.
+# A single java_library that calls Iterables.getLast(list, null). Building it with
+# the Error Prone check NullArgumentForNonNullParameter=ERROR fails on the
+# bundled remotejdk_21 (Zulu 21.0.12) and succeeds on remotejdk_25.
+module(name = "ep5426_repro", version = "0")
+
+bazel_dep(name = "rules_java", version = "9.8.0")
